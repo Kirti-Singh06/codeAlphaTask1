@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Assistant — CityCare</title>
+  <link rel="stylesheet" href="hospital.css">
+
+  <style>
+    body#page-ai {
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      font-family: "Poppins", sans-serif;
+      color: #333;
+    }
+
+    .ai-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .ai-card {
+      flex: 1;
+      background: #fff;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .patient-info {
+      width: 35%;
+      background: #f9fbfd;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .patient-info img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .patient-info h3 {
+      margin-bottom: 0.5rem;
+      color: #007bff;
+    }
+
+    .patient-info p {
+      margin: 0.3rem 0;
+      font-size: 1rem;
+    }
+
+    .ai-log {
+      background: #f1f9ff;
+      border-radius: 10px;
+      padding: 1rem;
+      height: 320px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .ai-form input {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .ai-form button {
+      padding: 0.7rem 1.5rem;
+      background: #007bff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .ai-form button:hover {
+      background: #0056b3;
+    }
+
+    .ai-file {
+      margin-top: 1rem;
+    }
+
+    .ai-msg {
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+
+    .ai-msg.ai {
+      background: #dbeafe;
+      align-self: flex-start;
+    }
+
+    .ai-msg.user {
+      background: #c7f9cc;
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      .ai-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .patient-info {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body id="page-ai">
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <h1>AI Health Assistant</h1>
+        <p class="tagline">Pre-consultation to speed up your visit.</p>
+      </div>
+      <nav class="main-nav">
+        <a href="hospital.html">Home</a>
+        <a href="appoitment.html">Appointment</a>
+        <a href="ai.html" style="color:#007bff;">AI Assistant</a>
+        <a href="livequeue.html">Live Queue</a>
+        <a href="dashboard.html">Doctor Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container ai-container">
+    <!-- Left side: AI Assistant -->
+    <section class="card ai-card">
+      <h2>AI Assistant</h2>
+      <div id="reg-check" class="ai-step">
+        <p>Have you already registered (booked an appointment)?</p>
+        <div class="btn-row">
+          <button id="ai_reg_yes" class="btn">Yes — I'm registered</button>
+          <a href="appoitment.html" class="btn-outline">No — Book appointment</a>
+        </div>
+      </div>
+
+      <div id="ai-chat" class="ai-step hidden">
+        <div id="ai_log" class="ai-log"></div>
+
+        <form id="ai_form" class="ai-form">
+          <input id="ai_input" placeholder="Type answer here..." autocomplete="off" />
+          <button class="btn" type="submit">Send</button>
+        </form>
+
+        <div class="ai-file">
+          <label>Attach reports / test results (optional)</label>
+          <input id="ai_file" type="file" accept=".pdf,image/*" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Right side: Patient info -->
+    <aside class="patient-info">
+      <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Doctor illustration">
+      <h3>Patient Details</h3>
+      <p><strong>Name:</strong> <span id="p_name">—</span></p>
+      <p><strong>Token:</strong> <span id="p_token">—</span></p>
+      <p><strong>Department:</strong> <span id="p_dept">—</span></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container">
+      © <span id="year-ai"></span> CityCare Hospital
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year-ai").textContent = new Date().getFullYear();
+
+    const regYes = document.getElementById("ai_reg_yes");
+    const regCheck = document.getElementById("reg-check");
+    const aiChat = document.getElementById("ai-chat");
+    const aiLog = document.getElementById("ai_log");
+    const aiForm = document.getElementById("ai_form");
+    const aiInput = document.getElementById("ai_input");
+    const aiFile = document.getElementById("ai_file");
+
+    const pName = document.getElementById("p_name");
+    const pToken = document.getElementById("p_token");
+    const pDept = document.getElementById("p_dept");
+
+    // Load patients safely
+    function loadPatients() {
+      try {
+        return JSON.parse(localStorage.getItem("citycare_patients") ||
+                          localStorage.getItem("hq_patients") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    // Helper to add messages
+    function addAIMessage(msg) {
+      const div = document.createElement("div");
+      div.className = "ai-msg ai";
+      div.textContent = msg;
+      aiLog.appendChild(div);
+      aiLog.scrollTop = aiLog.scrollHeight;
+    }
+
+    function addUserMessage(msg) {
+      const div = document.createElement("div");
+      div.className = "ai-msg user";
+      div.textContent = msg;
+      aiLog.appendChild(div);
+      aiLog.scrollTop = aiLog.scrollHeight;
+    }
+
+    // === AI Chat Flow ===
+    const questions = [
+      { key: "symptoms", text: "What symptoms are you experiencing?" },
+      { key: "duration", text: "How long have you had these symptoms?" },
+      { key: "diet", text: "What do you usually eat in a day?" },
+      { key: "emergency", text: "Is this an emergency? (Yes / No)" },
+      { key: "allergies", text: "Do you have any allergies?" },
+      { key: "prescriptions", text: "Are you currently taking any medication?" },
+      { key: "tests", text: "Would you like to attach any test reports? (optional)" }
+    ];
+
+    let patientIndex = -1;
+    let answers = {};
+    let currentQ = 0;
+
+    regYes.addEventListener("click", () => {
+      regCheck.classList.add("hidden");
+      aiChat.classList.remove("hidden");
+      addAIMessage("Hello 👋 — please enter your registered name or token number to begin:");
+    });
+
+    aiForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = aiInput.value.trim();
+      if (!val) return;
+      addUserMessage(val);
+      aiInput.value = "";
+
+      if (patientIndex === -1) {
+        // Identify patient
+        const patients = loadPatients();
+        const num = parseInt(val);
+        patientIndex = patients.findIndex(p =>
+          (!isNaN(num) && Number(p.token) === num) ||
+          (p.name && p.name.toLowerCase() === val.toLowerCase())
+        );
+
+        if (patientIndex === -1) {
+          addAIMessage("⚠️ No record found. Please ensure you entered the correct name or token.");
+          return;
+        }
+
+        const patient = patients[patientIndex];
+        pName.textContent = patient.name;
+        pToken.textContent = "#" + patient.token;
+        pDept.textContent = patient.department;
+
+        addAIMessage(`✅ Welcome ${patient.name}! Let's start your pre-consultation.`);
+        addAIMessage(questions[currentQ].text);
+        return;
+      }
+
+      // Collect answers
+      const q = questions[currentQ];
+      answers[q.key] = val;
+      currentQ++;
+
+      if (currentQ < questions.length) {
+        addAIMessage(questions[currentQ].text);
+      } else {
+        finalizeConsultation();
+      }
+    });
+
+    aiFile.addEventListener("change", () => {
+      const f = aiFile.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        answers.testReport = e.target.result;
+        addAIMessage("📎 Report attached successfully!");
+      };
+      reader.readAsDataURL(f);
+    });
+
+    function finalizeConsultation() {
+      addAIMessage("⏳ Preparing your AI consultation summary...");
+
+      const patients = loadPatients();
+      const patient = patients[patientIndex];
+      patient.ai = {
+        ...answers,
+        summary: `🩺 Summary:
+        Symptoms: ${answers.symptoms || "-"}
+        Duration: ${answers.duration || "-"}
+        Diet: ${answers.diet || "-"}
+        Emergency: ${answers.emergency || "-"}
+        Allergies: ${answers.allergies || "-"}
+        Prescriptions: ${answers.prescriptions || "-"}`
+      };
+
+      patients[patientIndex] = patient;
+      localStorage.setItem("citycare_patients", JSON.stringify(patients));
+
+      setTimeout(() => {
+        addAIMessage("✅ Summary generated and saved for doctor review.");
+        addAIMessage(patient.ai.summary);
+        addAIMessage("You can now go back to the Live Queue or Dashboard.");
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

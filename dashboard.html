@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doctor Dashboard — CityCare</title>
+  <link rel="stylesheet" href="hospital.css">
+  <script>
+  // Redirect to login if not authenticated
+  if (!localStorage.getItem("doctorLoggedIn")) {
+    window.location.href = "doctor-login.html";
+  }
+</script>
+
+</head>
+<body id="page-dashboard">
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <h1>Doctor Dashboard</h1>
+        <p class="tagline">All patient & AI consultation details</p>
+      </div>
+      <nav class="main-nav">
+        <a href="hospital.html">Home</a>
+        <a href="appoitment.html">Appointment</a>
+        <a href="ai.html">AI Assistant</a>
+        <a href="livequeue.html">Live Queue</a>
+        <a href="dashboard.html">Doctor Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Patients List</h2>
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Dept</th>
+            <th>Doctor</th>
+            <th>Appointment</th>
+            <th>AI Summary</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="dashboard_body">
+          <!-- populated by hospital.js -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container">© <span id="year-dash"></span> CityCare Hospital</div>
+  </footer>
+
+  <script src="hospital.js"></script>
+</body>
+</html>

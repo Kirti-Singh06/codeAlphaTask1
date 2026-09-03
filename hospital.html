@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CityCare Hospital — Home</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-oz+..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="hospital.css">
+
+  <style>
+    /* === Centered CTA Styling === */
+    .cta {
+      background: linear-gradient(135deg, #e0f2ff, #f8fbff);
+      text-align: center;
+      border-radius: 16px;
+      padding: 50px 20px;
+      margin: 60px auto;
+      max-width: 800px;
+      box-shadow: 0 8px 24px rgba(11,108,255,0.08);
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    .cta h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0b6cff;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #334155;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cta .btn {
+      background: linear-gradient(90deg, #0b6cff, #3b82f6);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(11,108,255,0.25);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer Minor Center Fix */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px 0;
+    }
+
+    .footer-grid h4 {
+      color: #0b6cff;
+    }
+
+    .footer-nav a {
+      display: block;
+      color: #334155;
+      text-decoration: none;
+      margin-bottom: 6px;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover {
+      color: #0b6cff;
+    }
+
+    .social-icons a {
+      color: #0b6cff;
+      margin-right: 10px;
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-3px);
+      color: #1d4ed8;
+    }
+
+    .copyright {
+      text-align: center;
+      background: #f1f5f9;
+      padding: 12px;
+      font-size: 14px;
+      color: #475569;
+    }
+  </style>
+</head>
+
+<body id="page-home">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <i class="fa-solid fa-hospital-user logo-icon"></i>
+        <h1>CityCare Hospital</h1>
+        <p class="tagline">Compassionate Care · Advanced Medicine</p>
+      </div>
+
+      <nav class="main-nav">
+        <a href="hospital.html" class="active">Home</a>
+        <a href="appoitment.html">Appointment</a>
+        <a href="ai.html">AI Assistant</a>
+        <a href="livequeue.html">Live Queue</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-inner container">
+      <div class="hero-text">
+        <h2 class="catch">Your Health, Our Mission</h2>
+        <p class="lead">Experience next-generation healthcare with AI triage, online appointments, and real-time queue tracking.</p>
+        <div class="cta-row">
+          <a class="btn" href="appoitment.html"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+          <a class="btn-outline" href="ai.html"><i class="fa-solid fa-robot"></i> Talk to AI Assistant</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=60" alt="Doctor with stethoscope" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services container">
+    <h3><i class="fa-solid fa-heart-pulse"></i> Our Services</h3>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fa-solid fa-ambulance icon"></i>
+        <h4>24/7 Emergency</h4>
+        <p>Round-the-clock trauma and emergency medical care.</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-brain icon"></i>
+        <h4>AI Triage</h4>
+        <p>Smart AI assistant to assess symptoms and speed up diagnosis.</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-calendar-days icon"></i>
+        <h4>Online Appointments</h4>
+        <p>Book a slot, receive your token, and monitor live queue updates.</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-user-doctor icon"></i>
+        <h4>Expert Specialists</h4>
+        <p>Trusted doctors with decades of experience in specialized fields.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section class="specialties container">
+    <h3><i class="fa-solid fa-stethoscope"></i> Our Specialties</h3>
+    <div id="specialties" class="spec-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section class="portfolio container">
+    <h3><i class="fa-solid fa-user-md"></i> Our Specialist Doctors</h3>
+    <div id="doctors" class="doctor-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials container">
+    <h3><i class="fa-solid fa-comments"></i> What Our Patients Say</h3>
+    <div class="test-grid">
+      <blockquote>“The AI triage saved me 30 minutes! Amazing experience.” — <strong>Anup</strong></blockquote>
+      <blockquote>“Very professional and friendly doctors. Highly recommend.” — <strong>Meera</strong></blockquote>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta container">
+    <h3>Ready to Prioritize Your Health?</h3>
+    <p>Book an appointment now and use our AI assistant for faster service.</p>
+    <a class="btn" href="appoitment.html"><i class="fa-solid fa-hand-holding-medical"></i> Get Started</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4><i class="fa-solid fa-hospital"></i> CityCare Hospital</h4>
+        <p>123 Health Ave, Wellness City<br>Phone: +91-98765-43210</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav class="footer-nav">
+          <a href="appoitment.html">Appointments</a>
+          <a href="ai.html">AI Assistant</a>
+          <a href="livequeue.html">Live Queue</a>
+          <a href="dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year-home"></span> CityCare Hospital. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year-home").textContent = new Date().getFullYear();
+  </script>
+  <script src="hospital.js"></script>
+</body>
+</html>

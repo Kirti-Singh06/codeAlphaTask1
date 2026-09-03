@@ -1,0 +1,330 @@
+:root {
+  --accent: #0b6cff;
+  --accent-light: #3b82f6;
+  --muted: #6b7280;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --maxw: 1100px;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* =================== HEADER =================== */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e6e9ef;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand h1 {
+  font-family: "Montserrat", "Roboto Slab", serif;
+  color: var(--accent);
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 i {
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+.brand .tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.main-nav a {
+  margin-left: 14px;
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+  position: relative;
+}
+
+.main-nav a:hover {
+  color: var(--accent);
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: 0.3s;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+/* =================== HERO =================== */
+.hero {
+  display: flex;
+  background: linear-gradient(135deg, rgba(11, 108, 255, 0.06), rgba(255, 255, 255, 0.02));
+  padding: 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://img.freepik.com/free-photo/blur-hospital_1203-7972.jpg?size=626&ext=jpg") center/cover no-repeat;
+  opacity: 0.15;
+}
+
+.hero-inner {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.catch {
+  font-family: "Montserrat";
+  font-size: 34px;
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+}
+
+.cta-row .btn {
+  margin-right: 12px;
+}
+
+/* =================== BUTTONS =================== */
+.btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(11, 108, 255, 0.3);
+}
+
+.btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* =================== HERO IMAGE =================== */
+.hero-image img {
+  width: 480px;
+  max-width: 45vw;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 8px 26px rgba(12, 20, 35, 0.1);
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* =================== SERVICES =================== */
+.services {
+  padding-top: 32px;
+  text-align: center;
+}
+
+.services h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.service-card {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+  box-shadow: 0 8px 26px rgba(12, 20, 35, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(11, 108, 255, 0.15);
+}
+
+.service-card i {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* =================== TESTIMONIALS =================== */
+.test-grid blockquote {
+  background: #fff;
+  padding: 16px;
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  flex: 1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-style: italic;
+}
+
+/* =================== CTA =================== */
+.cta {
+  text-align: center;
+  padding: 40px 20px;
+  margin: 32px 0;
+  background: linear-gradient(90deg, #0b6cff, #3b82f6);
+  color: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 26px rgba(11,108,255,0.3);
+}
+
+.cta h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.cta p {
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* =================== FOOTER =================== */
+.site-footer {
+  background: #fff;
+  padding: 30px 0;
+  border-top: 1px solid #e6e9ef;
+  color: #334155;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.footer-nav a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  margin: 6px 0;
+}
+
+.footer-nav a:hover {
+  color: var(--accent);
+}
+
+.social-icons a {
+  color: var(--accent);
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.social-icons a:hover {
+  color: var(--accent-light);
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* =================== RESPONSIVE =================== */
+@media (max-width: 900px) {
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-image img {
+    max-width: 100%;
+  }
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .main-nav a {
+    margin: 6px 8px;
+  }
+}

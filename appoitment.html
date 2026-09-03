@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Book Appointment — CityCare</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="hospital.css">
+
+<style>
+/* === Background === */
+body#page-appointment::before {
+  content: '';
+  position: fixed;
+  top:0; left:0;
+  width:100vw; height:100vh;
+  background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+  filter: blur(10px) brightness(0.8);
+  z-index: -2;
+}
+
+body#page-appointment::after {
+  content: '';
+  position: fixed;
+  top:0; left:0;
+  width:100vw; height:100vh;
+  background: rgba(255,255,255,0.6);
+  z-index: -1;
+}
+
+/* === Container Centering === */
+main.container {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+/* === Appointment Card (Glassmorphic) === */
+.appointment-card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 40px 30px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* === Headings === */
+.appointment-card h2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  color: #0b6cff;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.appointment-card p.muted {
+  color: #475569;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+/* === Labels & Inputs === */
+.appointment-card label {
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.appointment-card input,
+.appointment-card select,
+.appointment-card textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #dbeafe;
+  font-size: 14px;
+  background: rgba(255,255,255,0.8);
+  transition: all 0.3s ease;
+}
+
+.appointment-card input:focus,
+.appointment-card select:focus,
+.appointment-card textarea:focus {
+  outline: none;
+  border-color: #0b6cff;
+  box-shadow: 0 0 0 4px rgba(11,108,255,0.15);
+}
+
+/* === Form Rows === */
+.form-row-inline {
+  display: flex;
+  gap: 15px;
+}
+.form-row-inline > div {
+  flex: 1;
+}
+
+/* === Buttons === */
+.btn {
+  background: linear-gradient(90deg, #0b6cff, #3b82f6);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(11,108,255,0.3);
+}
+.btn-outline {
+  border: 2px solid #0b6cff;
+  color: #0b6cff;
+  background: transparent;
+}
+.btn-outline:hover {
+  background: #0b6cff;
+  color: #fff;
+}
+
+/* === Help Card === */
+.help.card {
+  margin-top: 28px;
+  padding: 20px;
+  background: linear-gradient(135deg, #e0f2ff, #f8fbff);
+  border-left: 4px solid #0b6cff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+.help.card:hover {
+  transform: translateY(-3px);
+}
+
+/* === Footer === */
+.site-footer {
+  text-align: center;
+  padding: 16px 0;
+  font-size: 14px;
+  color: #475569;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  margin-top: 40px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(10px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* === Responsive === */
+@media(max-width: 700px){
+  .form-row-inline { flex-direction: column; }
+  .appointment-card { padding: 28px 20px; }
+}
+</style>
+</head>
+
+<body id="page-appointment">
+<header class="site-header">
+  <div class="container header-row">
+    <div class="brand">
+      <h1>CityCare Hospital</h1>
+      <p class="tagline">Book your visit — quick, safe, and digital.</p>
+    </div>
+    <nav class="main-nav">
+      <a href="hospital.html">Home</a>
+      <a href="appoitment.html" style="color:#0b6cff;">Appointment</a>
+      <a href="ai.html">AI Assistant</a>
+      <a href="livequeue.html">Live Queue</a>
+      <a href="dashboard.html">Doctor Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="appointment-card card">
+    <h2>🩺 Book Your Appointment</h2>
+    <p class="muted">Fill in your details below — once submitted, your unique token will be generated.</p>
+
+    <form id="appointmentForm" class="form-grid">
+      <div class="form-row">
+        <label>Full Name *</label>
+        <input id="ap_name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-row">
+        <label>Address</label>
+        <input id="ap_address" placeholder="Enter your address" />
+      </div>
+
+      <div class="form-row-inline">
+        <div>
+          <label>Age *</label>
+          <input id="ap_age" type="number" min="0" required />
+        </div>
+        <div>
+          <label>Blood Group</label>
+          <select id="ap_blood">
+            <option value="">--Select--</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div>
+          <label>Gender</label>
+          <select id="ap_gender">
+            <option value="">--Select--</option>
+            <option>Female</option><option>Male</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-inline">
+        <div>
+          <label>Phone Number *</label>
+          <input id="ap_phone" placeholder="+91-XXXXXXXXXX" required />
+        </div>
+        <div>
+          <label>Email</label>
+          <input id="ap_email" type="email" placeholder="example@email.com" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Department *</label>
+        <select id="ap_department" required>
+          <option value="">-- Select Department --</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>Dermatology</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Doctor *</label>
+        <select id="ap_doctor" required>
+          <option value="">-- Select Doctor --</option>
+        </select>
+      </div>
+
+      <div class="form-row-inline">
+        <div>
+          <label>Date *</label>
+          <input id="ap_date" type="date" required />
+        </div>
+        <div>
+          <label>Time Slot *</label>
+          <input id="ap_time" type="time" required />
+        </div>
+        <div>
+          <label>Day</label>
+          <input id="ap_day" readonly />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Additional Information</label>
+        <textarea id="ap_notes" rows="3" placeholder="Allergies, preferred language, etc."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">💡 Get Token & Book</button>
+        <button type="reset" class="btn-outline">Reset</button>
+      </div>
+    </form>
+
+    <div id="appointmentResult" class="card hidden"></div>
+
+    <div class="help card">
+      <h4>💬 Need Help?</h4>
+      <p>If you need to reschedule, call <b>+91-98765-43210</b> or visit reception. Keep your token number handy for faster service.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer small">
+  <div class="container">© <span id="year-appoint"></span> CityCare Hospital</div>
+</footer>
+
+<script src="hospital.js"></script>
+<script>
+document.getElementById("year-appoint").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
